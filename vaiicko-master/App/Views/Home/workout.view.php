@@ -4,7 +4,7 @@
         <h1>Add your workout</h1>
         <p class="muted">Record the exercises you completed in today's session.</p>
     </div>
-    <a class="button button-secondary" href="<?= htmlspecialchars($link->url(['Home', 'index'])) ?>">← Back to dashboard</a>
+    <a class="button button-secondary" href="<?= htmlspecialchars($link->url('home.index')) ?>">← Back to dashboard</a>
 </header>
 
 <section class="panel workout-form-panel">
@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <form action="<?= htmlspecialchars($link->url(['Home', 'workout'])) ?>" method="post">
+    <form action="<?= htmlspecialchars($link->url('home.workout')) ?>" method="post">
         <div class="form-grid">
             <label class="form-field">
                 <span>Workout name</span>
@@ -42,40 +42,13 @@
         <div class="panel-heading exercises-heading">
             <div>
                 <h2>Exercises</h2>
-                <p class="muted">Example entries for your session</p>
+                <p class="muted">Save the workout first, then add its exercises from the Exercises section.</p>
             </div>
-        </div>
-
-        <div class="table-wrap">
-            <table class="exercise-table">
-                <thead>
-                    <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Weight (kg)</th></tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input aria-label="Exercise 1" type="text" value="Bench press"></td>
-                        <td><input aria-label="Sets for bench press" type="number" value="4" min="1"></td>
-                        <td><input aria-label="Reps for bench press" type="number" value="10" min="1"></td>
-                        <td><input aria-label="Weight for bench press" type="number" value="60" min="0"></td>
-                    </tr>
-                    <tr>
-                        <td><input aria-label="Exercise 2" type="text" value="Incline dumbbell press"></td>
-                        <td><input aria-label="Sets for incline dumbbell press" type="number" value="3" min="1"></td>
-                        <td><input aria-label="Reps for incline dumbbell press" type="number" value="12" min="1"></td>
-                        <td><input aria-label="Weight for incline dumbbell press" type="number" value="20" min="0"></td>
-                    </tr>
-                    <tr>
-                        <td><input aria-label="Exercise 3" type="text" value="Lateral raises"></td>
-                        <td><input aria-label="Sets for lateral raises" type="number" value="3" min="1"></td>
-                        <td><input aria-label="Reps for lateral raises" type="number" value="15" min="1"></td>
-                        <td><input aria-label="Weight for lateral raises" type="number" value="8" min="0"></td>
-                    </tr>
-                </tbody>
-            </table>
+            <a class="button button-secondary" href="<?= htmlspecialchars($link->url('exercise.index')) ?>">Manage exercises</a>
         </div>
 
         <div class="form-actions">
-            <a class="button button-secondary" href="<?= htmlspecialchars($link->url(['Home', 'index'])) ?>">Cancel</a>
+            <a class="button button-secondary" href="<?= htmlspecialchars($link->url('home.index')) ?>">Cancel</a>
             <button class="button button-primary" type="submit">
                 Save workout
             </button>

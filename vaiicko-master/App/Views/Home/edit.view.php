@@ -5,10 +5,10 @@
 <header class="page-header">
     <div>
         <p class="eyebrow">TRAINING LOG</p>
-        <h1>EDIT TEST</h1>
+        <h1>Edit workout</h1>
         <p class="muted">Update the details of your workout.</p>
     </div>
-    <a class="button button-secondary" href="<?= htmlspecialchars($link->url(['Home', 'workout'])) ?>">Back to workouts</a>
+    <a class="button button-secondary" href="<?= htmlspecialchars($link->url('home.workout')) ?>">Back to workouts</a>
 </header>
 
 <section class="panel workout-form-panel">
@@ -19,7 +19,7 @@
         </div>
     </div>
 
-    <form action="<?= htmlspecialchars($link->url(['Home', 'edit']) . '&id=' . (int) $workout->id) ?>" method="post">
+    <form action="<?= htmlspecialchars($link->url('home.edit') . '&id=' . (int) $workout->id) ?>" method="post">
         <div class="form-grid">
             <label class="form-field">
                 <span>Workout name</span>
@@ -63,7 +63,7 @@
         </div>
 
         <div class="form-actions">
-            <a class="button button-secondary" href="<?= htmlspecialchars($link->url(['Home', 'workout'])) ?>">Cancel</a>
+            <a class="button button-secondary" href="<?= htmlspecialchars($link->url('home.workout')) ?>">Cancel</a>
             <button class="button button-primary" type="submit">
                 Save changes
             </button>

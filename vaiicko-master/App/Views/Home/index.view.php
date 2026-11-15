@@ -63,7 +63,7 @@
         </div>
         <div class="summary-row"><span>Exercises</span><strong>6</strong></div>
         <div class="summary-row"><span>Sets completed</span><strong>18</strong></div>
-        <a class="text-link" href="<?= $link->url('home.workout') ?>">
+        <a class="text-link" href="<?= htmlspecialchars($link->url('home.workout')) ?>">View all workouts</a>
     </article>
 </section>
 
@@ -72,5 +72,5 @@
         <h2>Your next step</h2>
         <p class="muted">Stay consistent. Add a new training session when you finish your workout.</p>
     </div>
-    <a class="button button-secondary" href="<?= $link->url('home.workout') ?>">
+    <a class="button button-secondary" href="<?= htmlspecialchars($link->url('home.workout')) ?>">Add workout</a>
 </section>

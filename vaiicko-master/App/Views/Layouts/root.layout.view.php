@@ -22,6 +22,9 @@
                 <a class="nav-link" href="<?= $link->url('home.workout') ?>">
                     <span aria-hidden="true">＋</span> Add your workout
                 </a>
+                <a class="nav-link" href="<?= $link->url('exercise.index') ?>">
+                    <span aria-hidden="true">▦</span> Exercises
+                </a>
             </nav>
 
             <div class="sidebar-note">
