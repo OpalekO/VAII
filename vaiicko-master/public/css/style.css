@@ -109,3 +109,23 @@ input:focus, select:focus { outline: 2px solid #d8dcff; border-color: var(--prim
     .activity-chart { gap: 5px; }
     .page-header h1 { font-size: 27px; }
 }
+
+
+/* Interactive exercise manager */
+.workout-tools { margin-bottom: 20px; }
+.workout-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.interactive-stats { margin-bottom: 16px; }
+.interactive-stats .stat-card { background: #fbfcff; border: 1px solid var(--line); border-radius: 12px; }
+.interactive-stats .stat-value { font-size: 24px; }
+.progress-track { height: 10px; overflow: hidden; background: #edf0f7; border-radius: 999px; }
+.progress-fill { width: 0; height: 100%; background: var(--primary); border-radius: inherit; transition: width .2s ease; }
+.progress-label { margin: 8px 0 14px; font-size: 12px; }
+.set-progress-controls { display: flex; flex-wrap: wrap; gap: 6px; min-width: 90px; }
+.set-checkbox { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; font-size: 11px; color: var(--muted); }
+.set-checkbox input { width: 15px; min-width: 15px; min-height: 15px; height: 15px; padding: 0; margin: 0; accent-color: var(--primary); }
+.exercise-table tr[hidden], .workout-section[hidden] { display: none !important; }
+.exercise-table td:nth-last-child(2) { min-width: 120px; }
+@media (max-width: 700px) {
+    .workout-filters { grid-template-columns: 1fr; }
+    .interactive-stats { grid-template-columns: 1fr; }
+}

@@ -37,5 +37,6 @@
             <?= $contentHTML ?>
         </main>
     </div>
+    <script src="<?= $link->asset('js/script.js') ?>" defer></script>
 </body>
 </html>

@@ -10,6 +10,58 @@
     </div>
 </header>
 
+<section class="panel workout-tools" data-workout-manager>
+    <div class="panel-heading">
+        <div>
+            <h2>Workout explorer</h2>
+            <p class="muted">Search, filter and sort exercises. Track completed sets for this browser session.</p>
+        </div>
+    </div>
+    <div class="workout-filters">
+        <label class="form-field">
+            <span>Search exercise</span>
+            <input type="search" id="exercise-search" placeholder="e.g. Bench press" autocomplete="off">
+        </label>
+        <label class="form-field">
+            <span>Workout</span>
+            <select id="workout-filter">
+                <option value="all">All workouts</option>
+                <?php foreach ($workouts as $filterWorkout): ?>
+                    <option value="<?= (int) $filterWorkout->id ?>"><?= htmlspecialchars($filterWorkout->name ?? '') ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label class="form-field">
+            <span>Sort by</span>
+            <select id="exercise-sort">
+                <option value="default">Original order</option>
+                <option value="name">Name (A–Z)</option>
+                <option value="weight-desc">Weight (highest)</option>
+                <option value="volume-desc">Training volume (highest)</option>
+            </select>
+        </label>
+    </div>
+    <div class="stats-grid interactive-stats">
+        <article class="stat-card">
+            <p class="stat-label">Visible exercises</p>
+            <p class="stat-value" id="visible-exercises">0</p>
+        </article>
+        <article class="stat-card">
+            <p class="stat-label">Planned volume</p>
+            <p class="stat-value"><span id="planned-volume">0</span> <span class="stat-unit">kg</span></p>
+        </article>
+        <article class="stat-card">
+            <p class="stat-label">Sets completed</p>
+            <p class="stat-value"><span id="completed-sets">0</span> <span class="stat-unit">/ <span id="total-sets">0</span></span></p>
+        </article>
+    </div>
+    <div class="progress-track" aria-label="Workout completion">
+        <div class="progress-fill" id="set-progress-fill"></div>
+    </div>
+    <p class="muted progress-label" id="set-progress-label">0% of sets completed</p>
+    <button class="button button-secondary" type="button" id="reset-set-progress">Reset completed sets</button>
+</section>
+
 <?php if (empty($workouts)): ?>
     <section class="panel">
         <h2>You need a workout first</h2>
@@ -18,7 +70,7 @@
     </section>
 <?php else: ?>
     <?php foreach ($workouts as $workout): ?>
-        <section class="panel">
+        <section class="panel workout-section" data-workout-section data-workout-id="<?= (int) $workout->id ?>">
             <div class="panel-heading">
                 <div>
                     <h2><?= htmlspecialchars($workout->name ?? '') ?></h2>
@@ -43,16 +95,23 @@
                                 <th>Sets</th>
                                 <th>Reps</th>
                                 <th>Weight (kg)</th>
+                                <th>Set progress</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($relatedExercises as $exercise): ?>
-                                <tr>
+                                <tr data-exercise-row
+                                    data-name="<?= htmlspecialchars($exercise->name ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    data-workout-id="<?= (int) $workout->id ?>"
+                                    data-sets="<?= max(0, (int) ($exercise->setCount ?? 0)) ?>"
+                                    data-reps="<?= max(0, (int) ($exercise->reps ?? 0)) ?>"
+                                    data-weight="<?= max(0, (float) ($exercise->weight ?? 0)) ?>">
                                     <td><?= htmlspecialchars($exercise->name ?? '') ?></td>
                                     <td><?= htmlspecialchars((string) ($exercise->setCount ?? '')) ?></td>
                                     <td><?= htmlspecialchars((string) ($exercise->reps ?? '')) ?></td>
                                     <td><?= htmlspecialchars(number_format((float) ($exercise->weight ?? 0), 2, '.', '')) ?></td>
+                                    <td><div class="set-progress-controls" data-set-progress></div></td>
                                     <td>
                                         <a class="button button-secondary" href="<?= htmlspecialchars($link->url('exercise.edit', ['id' => (int) $exercise->id])) ?>">Edit</a>
                                         <form action="<?= htmlspecialchars($link->url('exercise.delete')) ?>" method="post" onsubmit="return confirm('Delete this exercise?');">
