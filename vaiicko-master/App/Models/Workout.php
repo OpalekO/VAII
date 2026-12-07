@@ -20,4 +20,5 @@ class Workout extends Model
     public ?string $date = null;
     public ?int $duration = null;
     public ?string $type = null;
+    public ?int $userId = null;
 }

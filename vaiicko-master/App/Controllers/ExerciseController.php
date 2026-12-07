@@ -12,13 +12,13 @@ class ExerciseController extends BaseController
 {
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return $this->user->isLoggedIn();
     }
 
     public function index(Request $request): Response
     {
         // Load workouts and their related exercises using the Vaííčko ORM relationship API.
-        $workouts = Workout::getAll(null, [], 'date DESC, id DESC');
+        $workouts = Workout::getAll('userId = ?', [$this->user->getIdentity()->getId()], 'date DESC, id DESC');
         $exercisesByWorkout = [];
 
         foreach ($workouts as $workout) {
@@ -33,13 +33,13 @@ class ExerciseController extends BaseController
 
     public function create(Request $request): Response
     {
-        $workouts = Workout::getAll(null, [], 'date DESC, id DESC');
+        $workouts = Workout::getAll('userId = ?', [$this->user->getIdentity()->getId()], 'date DESC, id DESC');
 
         if ($request->isPost()) {
             $workoutId = (int) $request->post('workoutId');
             $workout = Workout::getOne($workoutId);
 
-            if ($workout !== null && trim((string) $request->post('name')) !== '') {
+            if ($workout !== null && (int) $workout->userId === $this->user->getIdentity()->getId() && trim((string) $request->post('name')) !== '') {
                 $exercise = new Exercise();
                 $exercise->setFromRequest($request);
                 $exercise->workoutId = $workout->id;
@@ -66,18 +66,24 @@ class ExerciseController extends BaseController
     {
         $id = (int) $request->get('id');
         $exercise = Exercise::getOne($id);
+        if ($exercise !== null) {
+            $parentWorkout = Workout::getOne((int) $exercise->workoutId);
+            if ($parentWorkout === null || (int) $parentWorkout->userId !== $this->user->getIdentity()->getId()) {
+                $exercise = null;
+            }
+        }
 
         if ($exercise === null) {
             return $this->redirect($this->url('exercise.index'));
         }
 
-        $workouts = Workout::getAll(null, [], 'date DESC, id DESC');
+        $workouts = Workout::getAll('userId = ?', [$this->user->getIdentity()->getId()], 'date DESC, id DESC');
 
         if ($request->isPost()) {
             $workoutId = (int) $request->post('workoutId');
             $workout = Workout::getOne($workoutId);
 
-            if ($workout !== null && trim((string) $request->post('name')) !== '') {
+            if ($workout !== null && (int) $workout->userId === $this->user->getIdentity()->getId() && trim((string) $request->post('name')) !== '') {
                 $exercise->setFromRequest($request);
                 $exercise->workoutId = $workout->id;
                 $exercise->save();
@@ -106,6 +112,12 @@ class ExerciseController extends BaseController
         if ($request->isPost()) {
             $id = (int) $request->post('id');
             $exercise = Exercise::getOne($id);
+            if ($exercise !== null) {
+                $parentWorkout = Workout::getOne((int) $exercise->workoutId);
+                if ($parentWorkout === null || (int) $parentWorkout->userId !== $this->user->getIdentity()->getId()) {
+                    $exercise = null;
+                }
+            }
 
             if ($exercise !== null) {
                 $exercise->delete();

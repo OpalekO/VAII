@@ -11,7 +11,7 @@ class HomeController extends BaseController
 {
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return $this->user->isLoggedIn();
     }
 
     public function workout(Request $request): Response
@@ -19,13 +19,14 @@ class HomeController extends BaseController
         if ($request->isPost()) {
             $workout = new Workout();
             $workout->setFromRequest($request);
+            $workout->userId = $this->user->getIdentity()->getId();
             $workout->save();
 
             return $this->redirect($this->url(('home.workout')));
         }
 
         return $this->html([
-            'workouts' => Workout::getAll()
+            'workouts' => Workout::getAll('userId = ?', [$this->user->getIdentity()->getId()], 'date DESC, id DESC')
         ]);
     }
 
@@ -35,6 +36,9 @@ class HomeController extends BaseController
 
         $id = (int) $request->get('id');
         $workout = Workout::getOne($id);
+        if ($workout !== null && (int) $workout->userId !== $this->user->getIdentity()->getId()) {
+            $workout = null;
+        }
 
         if ($workout === null) {
             return $this->redirect($this->url(('home.workout')));
@@ -54,8 +58,14 @@ class HomeController extends BaseController
 
     public function delete(Request $request): Response
     {
-        $id = (int) $request->get('id');
+        if (!$request->isPost()) {
+            return $this->redirect($this->url('home.workout'));
+        }
+        $id = (int) ($request->post('id') ?? $request->get('id'));
         $workout = Workout::getOne($id);
+        if ($workout !== null && (int) $workout->userId !== $this->user->getIdentity()->getId()) {
+            $workout = null;
+        }
 
         if ($workout !== null) {
             $workout->delete();
@@ -68,7 +78,7 @@ class HomeController extends BaseController
     public function index(Request $request): Response
     {
         return $this->html([
-            'workouts' => Workout::getAll()
+            'workouts' => Workout::getAll('userId = ?', [$this->user->getIdentity()->getId()], 'date DESC, id DESC')
         ]);
     }
 
